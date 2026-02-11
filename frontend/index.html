@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Speech to Indian Sign Language - Real-time speech and text to ISL avatar animation using HamNoSys">
+  <title>Speech to ISL — Indian Sign Language Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+  window.addEventListener('error', function(e) {
+    const errorBox = document.createElement('div');
+    errorBox.style.position = 'fixed';
+    errorBox.style.top = '0';
+    errorBox.style.left = '0';
+    errorBox.style.width = '100%';
+    errorBox.style.background = 'red';
+    errorBox.style.color = 'white';
+    errorBox.style.padding = '10px';
+    errorBox.style.zIndex = '9999';
+    errorBox.innerText = 'ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno;
+    document.body.appendChild(errorBox);
+    console.error(e);
+  });
+  window.addEventListener('unhandledrejection', function(e) {
+    const errorBox = document.createElement('div');
+    errorBox.style.position = 'fixed';
+    errorBox.style.top = '30px';
+    errorBox.style.left = '0';
+    errorBox.style.width = '100%';
+    errorBox.style.background = 'orange';
+    errorBox.style.color = 'white';
+    errorBox.style.padding = '10px';
+    errorBox.style.zIndex = '9999';
+    errorBox.innerText = 'PROMISE ERROR: ' + e.reason;
+    document.body.appendChild(errorBox);
+    console.error(e);
+  });
+</script>
+
+<div class="app">
+
+  <!-- AVATAR AREA -->
+  <div id="avatar-container">
+    <div id="loading">Loading Avatar…</div>
+  </div>
+
+  <!-- CONTROL PANEL -->
+  <div class="panel">
+    <h1>🤟 Speech to ISL</h1>
+    <p class="subtitle">Real-time Indian Sign Language Translation</p>
+
+    <!-- Language selector -->
+    <div class="control-group">
+      <label for="lang-select">Language</label>
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="ta">Tamil</option>
+        <option value="hi">Hindi</option>
+        <option value="pa">Punjabi</option>
+      </select>
+    </div>
+
+    <!-- Mic controls -->
+    <div class="control-group mic-controls">
+      <button id="btn-mic-start" onclick="startRecording()">🎙 Start Mic</button>
+      <button id="btn-mic-stop" onclick="stopRecording()" disabled>⏹ Stop</button>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"><span>or type text</span></div>
+
+    <!-- Text input -->
+    <div class="control-group text-group">
+      <input type="text" id="text-input" placeholder="Type a word or sentence…" autocomplete="off" />
+      <button id="btn-send" onclick="sendText()">▶ Translate</button>
+    </div>
+
+    <!-- Output -->
+    <div class="output-section">
+      <div class="output-label">Recognized Text</div>
+      <pre id="output">System Ready</pre>
+
+      <div class="output-label">HamNoSys Notation</div>
+      <pre id="hamnosys-output">—</pre>
+
+      <div class="output-label">Animation Status</div>
+      <pre id="anim-status">Idle</pre>
+    </div>
+  </div>
+
+</div>
+
+<!-- Import map for Three.js -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+    "three/examples/jsm/loaders/GLTFLoader.js":
+      "https://unpkg.com/three@0.152.2/examples/jsm/loaders/GLTFLoader.js",
+    "three/examples/jsm/controls/OrbitControls.js":
+      "https://unpkg.com/three@0.152.2/examples/jsm/controls/OrbitControls.js"
+  }
+}
+</script>
+
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>

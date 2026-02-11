@@ -1,0 +1,11 @@
+flask
+flask-cors
+openai-whisper
+torch
+numpy
+transformers
+sentencepiece
+protobuf
+accelerate
+ffmpeg-python
+pydub
